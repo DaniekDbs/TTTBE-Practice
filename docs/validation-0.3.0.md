@@ -1,0 +1,13 @@
+# Practice 0.3.0 verification
+
+**Artifact:** `TTTBE-Practice-3.apk` · package `ph.tttbe.practice` · version code 3 · non-debuggable. APK SHA-256 `94558be955ee1a1305f22305b4f914c366fc274d1f09cb0331ddb7a7c5e26fbb`. Current release certificate SHA-256 `c48878d3badf865e2bff3670a30938b04ea0eb79435b383552445e4f6939258b`. Source tag `v0.3.0` at `028faf0d5f1d44fb3aec9bce9ea630a95f19f071`.
+
+| Environment | What was checked |
+| --- | --- |
+| Host | The allowlisted public source built using `:app:assembleRelease` and passed all 19 core tests. Release lint completed on the working source; warnings remain. Android’s signing tool verified the v3 signature and signing lineage. A separate unauthenticated HTTPS request to GitHub’s latest-release endpoint and APK download matched the tested file byte for byte. |
+| Android 9 and Android 15 disposable emulators | Installed the archived 0.2 APK, seeded a synthetic bank and recorded a fingerprint, then installed the signed public APK over it without uninstalling. Both retained 18 answers, 32 remaining, submitted feedback, the unapproved draft, credential verification, appearance, and the interrupted alarm. |
+| Android 15, update and permissions checks | The lower-version updater fixture accepted the release and rejected an incorrect digest, a valid APK signed by a different key, mismatched version metadata, and an off-repository asset URL. Tests covered automatic-check throttling, offline and malformed responses, first-run notification denial followed by ordinary study, and deferral while an alarm was pending. |
+| Android 15, public-release installation | The installed lower-version fixture queried the public API and discovered 0.3.0. Backing out of install access and cancelling Android’s installer both left it at version code 2. Confirming **Update** installed code 3 through Android’s package installer. The installed release then checked the live feed and displayed **You’re up to date.** The last check was resumed after handling Android’s separate **App installed → Done** screen; the app itself needed no change. |
+| Native layout | Captured both new screens at 200% system text on compact-phone and tablet configurations in Day, Dark, and Night (12 captures). Scrolling exposed the actions on short screens. The captures used the lower-version updater fixture rather than pretending a future public edition existed. |
+
+**Not tested in this release:** physical phones, carrier calls, Bluetooth, OEM background restrictions, or iPhone/iPad. The extended audio soak in the previous edition is not a result for this APK. Strict Review remains unavailable. Only synthetic study data was used; no private keys, raw device evidence, or personal materials are published.

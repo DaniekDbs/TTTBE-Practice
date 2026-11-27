@@ -5,7 +5,8 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-serial, directory = sys.argv[1:]
+serial, directory = sys.argv[1:3]
+installed_only = sys.argv[3:] == ['--installed']
 assert re.fullmatch('emulator-[0-9]+', serial)
 out = Path(directory); out.mkdir(parents=True, exist_ok=True)
 base = ['adb', '-s', serial]
@@ -37,6 +38,15 @@ def appversion():return re.search(r'versionCode=(\d+)',shell('dumpsys','package'
 def open_updates():
     shell('am','start','-W','-n',activity);find('Settings',True);find('Updates',True,True);find('Check now')
 
+def check_installed():
+    assert appversion()=='3'
+    if 'com.android.packageinstaller' in shell('dumpsys','activity','top').split('ACTIVITY ')[-1].splitlines()[0]:
+        find('Done',True)
+    shell('am','force-stop',package);open_updates();find('Check now',True);find('You’re up to date.');capture('up-to-date');print('PASS installed public release reports up to date',flush=True)
+
+if installed_only:
+    check_installed();sys.exit()
+
 assert appversion()=='2'; shell('wm','dismiss-keyguard');open_updates()
 find('Check now',True);find('Update to 0.3.0');capture('detected');print('PASS public stable release detected by installed lower-version app',flush=True)
 find('Update to 0.3.0',True);find('Allow from this source',attempts=32);capture('install-access');shell('input','keyevent','BACK');find('Install verified update');assert appversion()=='2';print('PASS denying install access leaves lower edition intact',flush=True)
@@ -47,4 +57,4 @@ for attempt in range(40):
     if appversion()=='3':break
     time.sleep(.5)
 assert appversion()=='3';print('PASS user-confirmed Android installer upgrades to versionCode 3',flush=True)
-shell('am','force-stop',package);open_updates();find('Check now',True);find('You’re up to date.');capture('up-to-date');print('PASS installed public release reports up to date',flush=True)
+find('App installed.');find('Done',True);check_installed()

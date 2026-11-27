@@ -7,7 +7,7 @@ destination = Path(sys.argv[1]).resolve()
 if destination.exists() or destination == root or root in destination.parents:
     raise SystemExit('Choose a new directory outside the working project.')
 
-files = [Path(name) for name in ('.gitignore LICENSE README.md gradlew gradlew.bat gradle.properties build.gradle.kts settings.gradle.kts app/build.gradle.kts core/build.gradle.kts android-store/build.gradle.kts app/src/main/AndroidManifest.xml android-store/src/main/AndroidManifest.xml docs/release-0.3.0.md').split()]
+files = [Path(name) for name in ('.gitignore LICENSE README.md gradlew gradlew.bat gradle.properties build.gradle.kts settings.gradle.kts app/build.gradle.kts core/build.gradle.kts android-store/build.gradle.kts app/src/main/AndroidManifest.xml android-store/src/main/AndroidManifest.xml docs/release-0.3.0.md docs/validation-0.3.0.md').split()]
 groups = {
     'gradle': 'LICENSE-Gradle NOTICE-Gradle',
     'gradle/wrapper': 'gradle-wrapper.jar gradle-wrapper.properties',
