@@ -1,0 +1,9 @@
+TTTBE Annotated Reviewer: original Day, Dark and Night preset values, the
+folio index and answer-mark graphics, and the Folio, Bell and Pulse tone
+arrangements may be used, copied, modified and redistributed, with or
+without changes, provided this notice is retained. They are provided
+without warranty. Follow system selects an existing preset; it is not a
+fourth palette. This permission does not apply to imported review material.
+
+Atkinson Hyperlegible and Source Serif 4 have their own SIL Open Font
+License 1.1 notices in this directory. System sans is provided by Android.

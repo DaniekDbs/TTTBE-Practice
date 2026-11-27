@@ -1,0 +1,16 @@
+.gradle/
+.kotlin/
+.idea/
+**/build/
+local.properties
+private-bank/
+*.db*
+*.keystore
+*.jks
+*.p12
+*.pass
+*.lineage
+*.apk
+*.idsig
+dist/
+verification/

@@ -1,0 +1,13 @@
+gradle.beforeProject { project ->
+    if (project.path == ':app') {
+        project.pluginManager.withPlugin('com.android.application') {
+            def components = project.extensions.getByName('androidComponents')
+            components.onVariants(components.selector().withBuildType('debug')) { variant ->
+                variant.outputs.each { output ->
+                    output.versionCode.set(2)
+                    output.versionName.set('0.2-updater-fixture')
+                }
+            }
+        }
+    }
+}
